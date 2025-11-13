@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bubble Sort in PHP</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        input, select { padding: 6px; margin: 5px; }
+    </style>
+</head>
+<body>
+
+<h2>Bubble Sort Example</h2>
+
+<form method="post">
+    <label>Enter integers (comma-separated):</label><br>
+    <input type="text" name="numbers" placeholder="e.g., 9, 2, 7, 4, 3" required><br>
+
+    <label>Sort Order:</label><br>
+    <select name="order" required>
+        <option value="asc">Ascending</option>
+        <option value="desc">Descending</option>
+    </select><br><br>
+
+    <input type="submit" value="Sort Array">
+</form>
+
+<?php
+
+function bubbleSort($arr, $order = "asc") {
+    $n = count($arr);
+    $swapCount = 0;
+
+    for ($i = 0; $i < $n - 1; $i++) {
+        for ($j = 0; $j < $n - $i - 1; $j++) {
+            $shouldSwap = false;
+
+            if ($order === "asc" && $arr[$j] > $arr[$j + 1]) {
+                $shouldSwap = true;
+            } elseif ($order === "desc" && $arr[$j] < $arr[$j + 1]) {
+                $shouldSwap = true;
+            }
+
+            if ($shouldSwap) {
+                // Swap elements
+                $temp = $arr[$j];
+                $arr[$j] = $arr[$j + 1];
+                $arr[$j + 1] = $temp;
+                $swapCount++;
+            }
+        }
+    }
+
+    return [$arr, $swapCount];
+}
+
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $numbersInput = $_POST["numbers"];
+    $order = $_POST["order"];
+
+ 
+    $numbers = array_map('intval', explode(',', $numbersInput));
+
+    $original = $numbers;
+
+   
+    list($sorted, $swaps) = bubbleSort($numbers, $order);
+
+  
+    echo "<h3>Results</h3>";
+    echo "Original Array: [" . implode(", ", $original) . "]<br>";
+    echo "Sorted (" . htmlspecialchars($order) . "): [" . implode(", ", $sorted) . "]<br>";
+    echo "Total Swaps: " . $swaps . "<br>";
+}
+?>
+
+</body>
+</html>
